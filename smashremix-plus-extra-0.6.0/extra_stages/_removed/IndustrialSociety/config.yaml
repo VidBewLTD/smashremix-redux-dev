@@ -1,0 +1,33 @@
+# [InternalFileTableOffsetBytes, InternalFileResourceOffsetBytes]
+name: "Industrial Society"
+
+offsets:
+  header: ["0098", "0014"]
+  stage: ["159C", "3FFFC"]
+  background: ["269D0", "3FFFC"]
+
+mushroom_kingdom_camera: true
+
+magnifying_glass_color: "#F62C04" # Either HTML color or [R, G, B]
+
+music:
+  main: MK_REVENGE
+  occasional: KIRBY_64_BOSS
+  rare: BATTLE_AMONG_FRIENDS
+  rare2: VS_MARX
+
+series_position:
+  x: 4.25
+  y: 19
+
+spawn_locations:
+  default:
+    p1: [-3490, 2114]
+    p2: [-36, 3186]
+    p3: [2974, 2655]
+    p4: [4003, 2658]
+  neutral:
+    p1: [-3490, 2114]
+    p2: [-36, 3186]
+    p3: [2974, 2655]
+    p4: [4003, 2658]

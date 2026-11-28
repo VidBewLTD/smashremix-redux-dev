@@ -1,0 +1,31 @@
+# [InternalFileTableOffsetBytes, InternalFileResourceOffsetBytes]
+name: "Up and Down"
+
+offsets:
+  header: ["0098", "0014"]
+  stage: ["33CC", "3FFFC"]
+  background: ["269D0", "3FFFC"]
+
+mushroom_kingdom_camera: true
+
+music:
+  main: "REDIAL"
+  occasional: "GREENGARDEN"
+  rare: "BLUE_RESORT"
+  rare2: BOMBERMANDS_MULTIPLAYER_BATTLE
+
+series_position:
+  x: 4.25
+  y: 19
+
+spawn_locations:
+  default:
+    p1: [-1739,0002]
+    p2: [0630,0230]
+    p3: [-0630,0230]
+    p4: [1739,0002]
+  neutral:
+    p1: [-1739,0002]
+    p2: [0630,0230]
+    p3: [-0630,0230]
+    p4: [1739,0002]

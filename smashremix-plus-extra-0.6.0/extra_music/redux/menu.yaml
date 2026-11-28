@@ -1,0 +1,6 @@
+name: "Redux"
+random_tournament_profile: "OS.FALSE"
+random_netplay_profile: "OS.FALSE"
+can_toggle: "OS.FALSE"
+has_title: "OS.TRUE"
+is_menu_music: True

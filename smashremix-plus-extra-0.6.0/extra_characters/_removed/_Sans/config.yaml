@@ -1,0 +1,40 @@
+# [InternalFileTableOffsetBytes, InternalFileResourceOffsetBytes]
+offsets:
+  main: ["0294", "0000"]
+  character: ["0008", "3FFFC"]
+
+definitions:
+  base_character: NESS
+  select_pose: 1
+  break_the_targets: CRASH
+  board_the_platforms: GOEMON
+
+shield_pose: ["0504", "3FFFC"]
+
+name: "Sans"
+
+num_costumes: 6
+
+results:
+  name: "Sans"
+  name_scale: 0.75
+  name_x: 25
+  wins_x: 180
+
+files: [
+  "0x0",
+  "0x0",
+  "0x0",
+  "0x0",
+]
+
+sounds:
+  "053E": CHANT
+  "0541": ANNOUNCER
+
+sounds_special:
+  "053E":
+    fgm_type: CHANT
+    length: 303
+
+announcer_fgm: "0541"

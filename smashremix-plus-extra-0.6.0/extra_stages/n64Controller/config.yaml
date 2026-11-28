@@ -1,0 +1,31 @@
+# [InternalFileTableOffsetBytes, InternalFileResourceOffsetBytes]
+name: "The Controller"
+
+offsets:
+  header: ["0098", "0014"]
+  stage: ["348C", "3FFFC"]
+  background: ["269D0", "3FFFC"]
+
+mushroom_kingdom_camera: true
+
+music:
+  main: "UNDERGROUND"
+  occasional: "DK_MEDLEY"
+  rare: DKJR_DK_JR_STAGE
+  rare2: ZELDA2_TEMPLE_8BIT
+
+series_position:
+  x: 4.25
+  y: 19
+
+spawn_locations:
+  default:
+    p1: [-1481,3859]
+    p2: [-0651,4120]
+    p3: [0698,4071]
+    p4: [1400,3859]
+  neutral:
+    p1: [-1481,3859]
+    p2: [-0651,4120]
+    p3: [0698,4071]
+    p4: [1400,3859]

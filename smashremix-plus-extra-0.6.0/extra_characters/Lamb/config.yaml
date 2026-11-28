@@ -1,0 +1,77 @@
+# [InternalFileTableOffsetBytes, InternalFileResourceOffsetBytes]
+offsets:
+  main: ["0114", "0000"]
+  character: ["0008", "3FFFC"]
+
+definitions:
+  base_character: MARIO
+  select_pose: 1
+  break_the_targets: MARIO
+  board_the_platforms: MARIO
+
+name: "The Lamb"
+
+num_costumes: 12
+
+results:
+  name: "Lamb"
+  name_scale: 0.75
+  name_x: 25
+  wins_x: 180
+
+data_screen:
+  name_x: 20
+  name_y: 50
+
+charge_smash_frames:
+  up: 2
+  forward: 5
+  down: 5
+
+12cb:
+  moveset: "defeated_moveset_sonic"
+
+files: [
+  "0x0",
+  "0x0",
+  "0x0",
+  "0x0",
+]
+
+sounds:
+  "053E": CHANT
+  "0541": ANNOUNCER
+  "057C": ATTACK
+  "057D": ATTACK2
+  "057F": HEAVYGRAB
+  "0581": CHANT
+  "0582": DAMAGE
+  "0583": ROLL
+  "0584": JUMP
+  "0585": KO
+  "0586": STAR_KO
+  "0587": BAAA
+  "0588": ATTACK3
+  "058A": CLIFFGRAB
+  "1004": "SHIELD_BREAK"
+  "1005": "STUN"
+  "1006": "SLEEP"
+
+sounds_special:
+  "1006":
+    fgm_type: SLEEP
+    length: "0x120"
+  "100A":
+    fgm_type: CHANT
+    length: 303
+
+announcer_fgm: "0541"
+
+attributes:
+  death_fgm: "0585"
+  star_ko_fgm: "0586"
+  damaged_fgm: "0582"
+  attack_sfx_1: "057C"
+  attack_sfx_2: "057D"
+  attack_sfx_3: "0588"
+  heavy_lift_fgm: "057F"

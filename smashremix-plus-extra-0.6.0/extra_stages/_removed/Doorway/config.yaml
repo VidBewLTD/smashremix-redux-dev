@@ -1,0 +1,33 @@
+# [InternalFileTableOffsetBytes, InternalFileResourceOffsetBytes]
+name: "Doorway"
+
+series: SMASH
+
+sss_zoom: 0.27
+
+training_background: SECTOR_Z
+
+offsets:
+  header: ["0098", "0014"]
+  stage: ["575C", "3FFFC"]
+  background: ["269D0", "3FFFC"]
+
+mushroom_kingdom_camera: true
+
+music:
+  main: "UNDERGROUND"
+  occasional: "DK_MEDLEY"
+  rare: DKJR_DK_JR_STAGE
+  rare2: ZELDA2_TEMPLE_8BIT
+
+spawn_locations:
+  default:
+    p1: [-3800,3050]
+    p2: [-1870,3117]
+    p3: [-3687,3885]
+    p4: [-1337,4611]
+  neutral:
+    p1: [-3800,3050]
+    p2: [-1870,3117]
+    p3: [-3687,3885]
+    p4: [-1337,4611]

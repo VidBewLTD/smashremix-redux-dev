@@ -1,0 +1,33 @@
+# [InternalFileTableOffsetBytes, InternalFileResourceOffsetBytes]
+name: "Bluey's House"
+
+offsets:
+  header: ["0098", "0014"]
+  stage: ["520C", "3FFFC"]
+  background: ["269D0", "3FFFC"]
+
+mushroom_kingdom_camera: true
+
+magnifying_glass_color: "#F62C04" # Either HTML color or [R, G, B]
+
+music:
+  main: STREETFIGHTER2_RYU_THEME
+  occasional: STREETFIGHTER2_KEN_THEME
+  rare: -1
+  rare2: -1
+
+series_position:
+  x: 4.25
+  y: 19
+
+spawn_locations:
+  default:
+    p1: [-1148, 1346]
+    p2: [2536, 2546]
+    p3: [-4135, -513]
+    p4: [5028, -494]
+  neutral:
+    p1: [-1148, 1346]
+    p2: [2536, 2546]
+    p3: [-4135, -513]
+    p4: [5028, -494]
