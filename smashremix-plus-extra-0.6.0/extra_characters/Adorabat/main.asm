@@ -41,8 +41,8 @@ scope Adorabat {
     Character.edit_action_parameters(ADORABAT, Action.Pass,                  File.ADORABAT_ANIM_PASS,                   -1,                         -1)
     Character.edit_action_parameters(ADORABAT, Action.ShieldDrop,            File.ADORABAT_ANIM_PASS,                   -1,                         -1)
     Character.edit_action_parameters(ADORABAT, 0xDC,                         -1,                                        jab3,                       -1)
-    Character.edit_action_parameters(ADORABAT, 0xE3,                   -1,                         tornado,                    -1)
-    Character.edit_action_parameters(ADORABAT, 0xE4,                   -1,                        tornado,                    -1)
+    Character.edit_action_parameters(ADORABAT, 0xE3,                   File.WARIO_NAIR,                         DSP,                    -1)
+    Character.edit_action_parameters(ADORABAT, 0xE4,                   File.WARIO_NAIR,                        DSP,                    -1)
     Character.edit_action_parameters(ADORABAT, Action.CliffCatch,        -1,                   cliffcatch,                         -1)
     Character.edit_action_parameters(ADORABAT, Action.CliffAttackQuick2,        -1,                   cliffattackquick2,                         -1)
 
