@@ -31,7 +31,6 @@ build/original/*.txt
 
 # Extra characters feature
 src/*
-smashremix/*
 *_extra.asm
 extra_characters/*/moveset_compiled/
 extra_characters/*/*_compiled.*
@@ -42,10 +41,6 @@ extra_stages/*/*/*_compiled.*
 incremental_extra.csv
 build/*
 /main.asm
-*.xdelta3
-*.xdelta
-xdelta.exe
-xdeltaUI.exe
 rdb.txt
 ini.txt
 scripts/*.bin
