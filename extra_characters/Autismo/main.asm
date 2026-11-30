@@ -22,14 +22,14 @@ scope AUTISMO {
         constant JabLoopEnd(0x0DE)
         constant Appear1(0x0DF)
         constant Appear2(0x0E0)
-        constant Gun(0x0E1)
-        constant GunAir(0x0E2)
-        constant PistolWhipStartAir(0x0E3)
-        constant PistolWhipStart(0x0E4)
+        constant GunBuster(0x0E1)
+        constant GunBusterAir(0x0E2)
+        constant ShieldBreaker6000StartAir(0x0E3)
+        constant ShieldBreaker6000Start(0x0E4)
         constant ReadyingFireFox(0x0E5)
-        constant PistolWhip(0x0E6)
+        constant ShieldBreaker6000(0x0E6)
         constant FireFox(0x0E7)
-        constant PistolWhipAir(0x0E8)
+        constant ShieldBreaker6000Air(0x0E8)
         constant FireFoxEnd(0x0E9)
         constant FireFoxEndAir(0x0EA)
         constant LandingFireFoxAir(0x0EB)
@@ -45,14 +45,14 @@ scope AUTISMO {
         constant ReflectorTurnAir(0x0F5)
 
         // strings!
-        string_0x0E1:; String.insert("Gun")
-        string_0x0E2:; String.insert("GunAir")
-        string_0x0E3:; String.insert("PistolWhipStartAir")
-        string_0x0E4:; String.insert("PistolWhipStart")
+        string_0x0E1:; String.insert("GunBuster")
+        string_0x0E2:; String.insert("GunBusterAir")
+        string_0x0E3:; String.insert("ShieldBreaker6000StartAir")
+        string_0x0E4:; String.insert("ShieldBreaker6000Start")
         string_0x0E5:; String.insert("ReadyingFireFox")
-        string_0x0E6:; String.insert("PistolWhip")
+        string_0x0E6:; String.insert("ShieldBreaker6000")
         string_0x0E7:; String.insert("FireFox")
-        string_0x0E8:; String.insert("PistolWhipAir")
+        string_0x0E8:; String.insert("ShieldBreaker6000Air")
         string_0x0E9:; String.insert("FireFoxEnd")
         string_0x0EA:; String.insert("FireFoxEndAir")
         string_0x0EB:; String.insert("FireFoxBounce")
@@ -132,8 +132,8 @@ scope AUTISMO {
     Character.edit_action_parameters(AUTISMO, Action.Stun,                  -1,                                     STUN_,                              -1)
     Character.edit_action_parameters(AUTISMO, Action.Sleep,                 -1,                                     SLEEP_,                             -1)
 
-    Character.edit_action_parameters(AUTISMO, Action.Gun,                 -1,                                     LASER,                              -1)
-    Character.edit_action_parameters(AUTISMO, Action.GunAir,              -1,                                     LASER_AIR,                          -1)
+    Character.edit_action_parameters(AUTISMO, Action.GunBuster,                 -1,                                     LASER,                              -1)
+    Character.edit_action_parameters(AUTISMO, Action.GunBusterAir,              -1,                                     LASER_AIR,                          -1)
 
     Character.edit_action_parameters(AUTISMO, Action.ReflectorLoop,         -1,                                     DSP_LOOP,                           -1)
     Character.edit_action_parameters(AUTISMO, Action.ReflectorTurn,         -1,                                     DSP_LOOP,                           -1)
@@ -141,8 +141,8 @@ scope AUTISMO {
     Character.edit_action_parameters(AUTISMO, Action.ReflectorTurnAir,      -1,                                     DSP_LOOP,                           -1)
 
     // Modify Actions                   // Action           // Staling ID   // Main ASM                 // Interrupt/Other ASM              // Movement/Physics ASM     // Collision ASM
-    Character.edit_action(AUTISMO,      Action.Gun,       0x12,           AUTISMONSP.main_,           0x8015BBD8,                         0x800D8BB4,                 0x800DDF44) // Gun
-    Character.edit_action(AUTISMO,      Action.GunAir,    0x12,           AUTISMONSP.main_,           0x8015BBD8,                         0x800D90E0,                 0x800DE934) // Gun (Air)
+    Character.edit_action(AUTISMO,      Action.GunBuster,       0x12,           AUTISMONSP.main_,           0x8015BBD8,                         0x800D8BB4,                 0x800DDF44) // GunBuster
+    Character.edit_action(AUTISMO,      Action.GunBusterAir,    0x12,           AUTISMONSP.main_,           0x8015BBD8,                         0x800D90E0,                 0x800DE934) // GunBuster (Air)
     Character.edit_action(AUTISMO,  0xE4,              -1,             AUTISMOUSP.main_air,           AUTISMOUSP.change_direction_,      AUTISMOUSP.physics_,              AUTISMOUSP.collision_)
 	Character.edit_action(AUTISMO,  0xE3,              -1,             AUTISMOUSP.main_ground,        AUTISMOUSP.change_direction_,      AUTISMOUSP.physics_,              AUTISMOUSP.collision_)
 	Character.edit_action(AUTISMO,  0xE6,              -1,             AUTISMOUSP.main_2,             AUTISMOUSP.change_direction_,      AUTISMOUSP.physics_,              AUTISMOUSP.collision_)
