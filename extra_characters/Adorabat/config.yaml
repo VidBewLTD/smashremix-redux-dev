@@ -87,7 +87,7 @@ sounds_special:
     length: "0x120"
   "100A":
     fgm_type: CHANT
-    length: 303
+    length: 200
 
 announcer_fgm: "0541"
 
