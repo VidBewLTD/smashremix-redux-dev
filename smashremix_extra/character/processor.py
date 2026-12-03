@@ -25,6 +25,7 @@ from smashremix_extra.rom_util import get_attrib_offset
 from smashremix_extra.file_manager import FileManager
 from smashremix_extra.character.hurtbox import Hurtbox
 from smashremix_extra.character import hud_icons, series_logo
+from smashremix_extra.character.file_offsets import generate_character_file_offsets
 from smashremix_extra.smashremix.kirbyshared import kirby_shared, KirbyJumpConfig
 from smashremix_extra.character.kirby_hat import kirby_hats
 from smashremix_extra.logger import logger
@@ -139,6 +140,9 @@ class CharacterProcessor:
         self.dk_cpu_fix_2_defs = []
         self.sound_add_list = []
         self.sword_trail_add_list = []
+        # GFX.<scope>.ID of the extra GFX (gfx/<Name>/ folders), set by the appender before
+        # process(); config.yaml gfx: {"<placeholder id>": <Name>} maps moveset GFX commands to them
+        self.gfx_ids = {}
         self.items_added = 0
         self.midi_priority_overrides = []
         self.midi_bend_range_overrides = []
@@ -2304,6 +2308,18 @@ class CharacterProcessor:
         if kirby_moveset_files:
             os.makedirs(f"{output_path}/kirby_hat/moveset", exist_ok=True)
 
+        # Moveset GFX command placeholders -> extra GFX ids
+        character_gfx_map = {}
+        for placeholder, gfx_name in (config.get("gfx", {}) or {}).items():
+            scope = f"{character_folder}_{gfx_name}"
+            if scope not in self.gfx_ids:
+                raise ValueError(f"{character_folder}: config gfx {placeholder} -> {gfx_name}, "
+                                 f"but there is no gfx/{gfx_name}/config.yaml")
+            placeholder = int(str(placeholder), 16)
+            if not 0 <= placeholder <= 0x1FF:
+                raise ValueError(f"{character_folder}: GFX placeholder 0x{placeholder:X} must be 0..1FF")
+            character_gfx_map[placeholder] = self.gfx_ids[scope]
+
         for moveset_folder, moveset_file in [("moveset", m) for m in moveset_files] + \
                 [("kirby_hat/moveset", m) for m in kirby_moveset_files]:
             print(f"Compiling moveset file: {moveset_folder}/{moveset_file}")
@@ -2338,6 +2354,15 @@ class CharacterProcessor:
                                 f"Otherwise, a different character order would cause the SFX ID to point to a different sound than intended."
                             )
 
+                # Replace GFX placeholders (commands 98-9F: opcode 6 bits, joint 7, GFX id 9, flag 10)
+                if data[pos] & 0xF8 == 0x98 and character_gfx_map:
+                    word = int.from_bytes(data[pos:pos+4], "big")
+                    gfx_id = (word >> 10) & 0x1FF
+                    if gfx_id in character_gfx_map:
+                        word = (word & ~(0x1FF << 10)) | (character_gfx_map[gfx_id] << 10)
+                        data[pos:pos+4] = word.to_bytes(4, "big")
+                        logger.info(f"REPLACING GFX: 0x{gfx_id:X} -> 0x{character_gfx_map[gfx_id]:X}")
+
                 # Replace sword trails
                 if command in ["CC"]:
                     trail = data[pos+1:pos+2].hex().upper()
@@ -2369,6 +2394,13 @@ class CharacterProcessor:
         main_data = open(
             f"{original_path}/main.asm", 'r', encoding="utf-8").readlines()
 
+        has_file_offsets = generate_character_file_offsets(
+            config,
+            output_path,
+            trimmed_heads,
+            extra_files_merged_offsets_str,
+        )
+
         with open(f"{output_path}/main.asm", 'w', encoding="utf-8") as main_compiled_file:
             appended_movesets = False
 
@@ -2376,6 +2408,9 @@ class CharacterProcessor:
                 main_compiled_file.write(line)
 
                 if line.lstrip().startswith("scope") and not appended_movesets:
+                    if has_file_offsets:
+                        main_compiled_file.write(
+                            '\tinclude "./file_offsets.asm"\n\n')
                     main_compiled_file.write(
                         "\t// Moveset files, auto generated\n")
                     for moveset_file in moveset_files:
@@ -2402,15 +2437,6 @@ class CharacterProcessor:
                             main_compiled_file.write(
                                 f'\t\tconstant {sfx_name.upper()}(0x{sfx_id})\n')
 
-                        main_compiled_file.write("\t}\n\n")
-
-                    if len(extra_files_merged_offsets_str) > 0:
-                        main_compiled_file.write(
-                            "\t// External file offsets, auto generated\n")
-                        main_compiled_file.write(
-                            "\tscope FILE_OFFSETS {\n")
-                        for offset in extra_files_merged_offsets_str:
-                            main_compiled_file.write(f"\t\t{offset}\n")
                         main_compiled_file.write("\t}\n\n")
 
                     charge_smash_frames = {
